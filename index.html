@@ -1,0 +1,1276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Al-Maleehah Islamic Academy, Kawo, Kaduna. Nurturing future leaders through Islamic knowledge and Qur'an memorization.">
+  <meta name="theme-color" content="#641d35">
+  <title>Al-Maleehah Islamic Academy | Kawo, Kaduna</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #641d35;
+      --burgundy-dark: #3c1022;
+      --gold: #c59a52;
+      --cream: #fbf7ef;
+      --ivory: #fffdf9;
+      --ink: #29232a;
+      --muted: #716970;
+      --border: #eadfce;
+      --shadow: 0 14px 40px rgba(49, 25, 34, .09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--ivory);
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; cursor: pointer; }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
+
+    .topbar {
+      background: var(--burgundy-dark);
+      color: #f8ead4;
+      font-size: 12px;
+      padding: 9px 0;
+    }
+
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header {
+      background: rgba(255,253,249,.97);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand-mark {
+      width: 55px;
+      height: 55px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--burgundy);
+      font-family: Amiri, serif;
+      font-size: 27px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      color: var(--burgundy);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 21px;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4c4148;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .language-btn, .menu-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--burgundy);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .menu-btn { display: none; }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(45,12,27,.94), rgba(74,20,41,.83)),
+        url("assets/academy-hero.jpg") center/cover;
+      color: white;
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "۞";
+      position: absolute;
+      right: 7%;
+      bottom: -100px;
+      font-family: Amiri, serif;
+      font-size: 380px;
+      color: rgba(255,255,255,.045);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 90px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+      letter-spacing: -1.8px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: #f0e6e8;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      border-radius: 7px;
+      padding: 13px 21px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: .2s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #261a18;
+    }
+
+    .btn-gold:hover { background: #dbb879; transform: translateY(-2px); }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.6);
+      color: white;
+    }
+
+    .btn-outline:hover { background: white; color: var(--burgundy); }
+
+    .section { padding: 85px 0; }
+
+    .section-soft { background: var(--cream); }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 42px;
+    }
+
+    .section-heading span {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      color: var(--burgundy);
+      font-size: clamp(27px, 4vw, 40px);
+      line-height: 1.2;
+      margin: 9px 0 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 380px;
+      background:
+        linear-gradient(rgba(60,16,34,.08),rgba(60,16,34,.08)),
+        url("assets/academy-building.jpg") center/cover;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 5px solid white;
+    }
+
+    .about-copy h2 {
+      color: var(--burgundy);
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    .feature {
+      padding: 13px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .feature span {
+      color: var(--gold);
+      margin-right: 7px;
+    }
+
+    .programme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .programme-card {
+      background: white;
+      padding: 27px 21px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: .25s;
+    }
+
+    .programme-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--gold);
+    }
+
+    .programme-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #f7ecdf;
+      color: var(--burgundy);
+      font-family: Amiri, serif;
+      font-size: 26px;
+      margin-bottom: 17px;
+    }
+
+    .programme-card h3 {
+      color: var(--burgundy);
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .programme-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .message-box {
+      background: var(--burgundy);
+      color: white;
+      border-radius: 13px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .proprietor-photo {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      object-fit: cover;
+      background: #eadfce;
+    }
+
+    .message-box h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .message-box p {
+      color: #f0e5e8;
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+
+    .message-box strong { color: #e7c68d; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .value-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 25px;
+    }
+
+    .value-card h3 {
+      color: var(--burgundy);
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .value-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .admission-panel {
+      background: linear-gradient(120deg, var(--burgundy-dark), var(--burgundy));
+      color: white;
+      padding: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .admission-panel h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .admission-panel p {
+      color: #eee0e4;
+      font-size: 14px;
+      max-width: 600px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      transition: .3s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-caption {
+      padding: 12px 14px;
+      color: var(--burgundy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .gallery-empty {
+      text-align: center;
+      color: var(--muted);
+      background: white;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 35px;
+      grid-column: 1 / -1;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .news-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 23px;
+    }
+
+    .news-date {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .news-card h3 {
+      color: var(--burgundy);
+      margin: 10px 0;
+      font-size: 17px;
+    }
+
+    .news-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    details {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 17px 20px;
+      border-radius: 8px;
+      margin-bottom: 11px;
+    }
+
+    summary {
+      color: var(--burgundy);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    details p {
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 12px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 35px;
+    }
+
+    .contact-info {
+      background: var(--burgundy);
+      color: white;
+      padding: 32px;
+      border-radius: 11px;
+    }
+
+    .contact-info h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .contact-line {
+      margin: 18px 0;
+      font-size: 13px;
+      color: #f2e6e9;
+    }
+
+    .contact-line strong {
+      display: block;
+      color: #e4c28a;
+      margin-bottom: 3px;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .contact-form h3 {
+      color: var(--burgundy);
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block;
+      color: #554951;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fffdf9;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--gold);
+    }
+
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: var(--burgundy);
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      padding: 13px 20px;
+      font-weight: 800;
+      width: 100%;
+    }
+
+    footer {
+      background: #2e0d1b;
+      color: #f5e9ec;
+      padding: 50px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 30px;
+    }
+
+    footer h3 {
+      color: #e4c28a;
+      font-size: 15px;
+      margin-bottom: 13px;
+    }
+
+    footer p, footer a {
+      color: #d8c8ce;
+      font-size: 12px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    footer a:hover { color: white; }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.14);
+      text-align: center;
+      padding-top: 18px;
+      font-size: 11px;
+      color: #cbb9c0;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background: #237b4b;
+      color: white;
+      border-radius: 50px;
+      padding: 13px 18px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    }
+
+    .arabic {
+      font-family: Amiri, serif;
+      direction: rtl;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--ivory);
+        padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      nav.open { display: flex; }
+      .menu-btn { display: block; }
+      .programme-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 30px; }
+    }
+
+    @media (max-width: 650px) {
+      .topbar .container { justify-content: center; text-align: center; }
+      .brand-name { font-size: 13px; }
+      .brand-sub { font-size: 8px; }
+      .brand-mark, .brand img { width: 44px; height: 44px; }
+      .navbar { min-height: 72px; }
+      nav { top: 72px; }
+      .hero { min-height: 520px; }
+      .hero-content { padding: 70px 0; }
+      .hero p { font-size: 14px; }
+      .section { padding: 62px 0; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-image { min-height: 260px; }
+      .programme-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .programme-card { padding: 19px 14px; }
+      .message-box { grid-template-columns: 1fr; padding: 27px; }
+      .proprietor-photo { width: 110px; height: 110px; }
+      .values-grid, .gallery-grid, .news-grid { grid-template-columns: 1fr; }
+      .admission-panel { padding: 30px 23px; flex-direction: column; align-items: flex-start; }
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+      .feature-list { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <span data-en="Kawo, Kaduna State, Nigeria" data-ha="Kawo, Jihar Kaduna, Najeriya">Kawo, Kaduna State, Nigeria</span>
+      <span>Call / WhatsApp: 0706 460 0790</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#home">
+        <!-- Replace with your logo when ready: assets/logo.png -->
+        <img src="assets/logo.png" alt="Al-Maleehah Academy Logo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="brand-mark" style="display:none">م</div>
+        <div>
+          <div class="brand-name">AL-MALEEHAH<br>ISLAMIC ACADEMY</div>
+          <div class="brand-sub">Knowledge • Faith • Excellence</div>
+        </div>
+      </a>
+
+      <nav id="mainNav">
+        <a href="#home" data-en="Home" data-ha="Gida">Home</a>
+        <a href="#about" data-en="About Us" data-ha="Game da Mu">About Us</a>
+        <a href="#programmes" data-en="Programmes" data-ha="Shirye-shirye">Programmes</a>
+        <a href="#admissions" data-en="Admissions" data-ha="Shiga Makaranta">Admissions</a>
+        <a href="#gallery" data-en="Gallery" data-ha="Hotuna">Gallery</a>
+        <a href="#news" data-en="News" data-ha="Labarai">News</a>
+        <a href="#contact" data-en="Contact" data-ha="Tuntuɓe Mu">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="language-btn" id="languageToggle" onclick="toggleLanguage()">HAUSA</button>
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow" data-en="Welcome to Al-Maleehah Islamic Academy" data-ha="Barka da zuwa Al-Maleehah Islamic Academy">
+            Welcome to Al-Maleehah Islamic Academy
+          </div>
+          <h1 data-en="Nurturing Future Leaders Through Islamic Knowledge and Qur’an Memorization"
+              data-ha="Tarbiyyar Shugabannin Gobe Ta Hanyar Ilimin Addinin Musulunci da Haddar Alƙur’ani">
+            Nurturing Future Leaders Through Islamic Knowledge and Qur’an Memorization
+          </h1>
+          <p data-en="A place where learners develop a strong foundation in the Qur’an, Islamic values, Arabic studies and good character."
+             data-ha="Wurin da ɗalibai ke samun ingantaccen ilimin Alƙur’ani, koyarwar Musulunci, harshen Larabci da kyawawan ɗabi'u.">
+            A place where learners develop a strong foundation in the Qur’an, Islamic values, Arabic studies and good character.
+          </p>
+          <div class="hero-buttons">
+            <a href="#admissions" class="btn btn-gold" data-en="Explore Admissions" data-ha="Duba Shiga Makaranta">Explore Admissions</a>
+            <a href="#about" class="btn btn-outline" data-en="Discover Our Academy" data-ha="Koyi Game da Makarantarmu">Discover Our Academy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-image" role="img" aria-label="Academy building photograph"></div>
+        <div class="about-copy">
+          <div class="eyebrow" data-en="Who We Are" data-ha="Su Wane Ne Mu">Who We Are</div>
+          <h2 data-en="Education Rooted in Faith and Character"
+              data-ha="Ilimi Mai Gina Imani da Kyawawan Ɗabi'u">
+            Education Rooted in Faith and Character
+          </h2>
+          <p data-en="Al-Maleehah Islamic Academy is committed to nurturing learners through sound Islamic education, Qur’an memorization, Arabic studies and moral development."
+             data-ha="Al-Maleehah Islamic Academy tana da burin tarbiyyar ɗalibai ta hanyar ingantaccen ilimin Musulunci, haddar Alƙur’ani, harshen Larabci da kyawawan ɗabi'u.">
+            Al-Maleehah Islamic Academy is committed to nurturing learners through sound Islamic education, Qur’an memorization, Arabic studies and moral development.
+          </p>
+          <p data-en="We aim to create a supportive learning environment where students grow in knowledge, discipline, confidence and devotion."
+             data-ha="Muna ƙoƙarin samar da yanayin karatu mai kyau inda ɗalibai za su bunƙasa cikin ilimi, ladabi, ƙarfin gwiwa da ibada.">
+            We aim to create a supportive learning environment where students grow in knowledge, discipline, confidence and devotion.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature"><span>✦</span> Qur’an Memorization</div>
+            <div class="feature"><span>✦</span> Islamic Education</div>
+            <div class="feature"><span>✦</span> Arabic Studies</div>
+            <div class="feature"><span>✦</span> Moral Development</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMMES -->
+    <section class="section section-soft" id="programmes">
+      <div class="container">
+        <div class="section-heading">
+          <span data-en="What We Offer" data-ha="Abubuwan da Muke Koyarwa">What We Offer</span>
+          <h2 data-en="Our Educational Programmes" data-ha="Shirye-shiryen Ilimimmu">Our Educational Programmes</h2>
+          <p data-en="Learning opportunities designed to develop knowledge, faith and excellent character."
+             data-ha="Shirye-shiryen koyo da aka tsara domin haɓaka ilimi, imani da kyawawan ɗabi'u.">
+            Learning opportunities designed to develop knowledge, faith and excellent character.
+          </p>
+        </div>
+
+        <div class="programme-grid">
+          <div class="programme-card">
+            <div class="programme-icon">القرآن</div>
+            <h3 data-en="Tahfiz Programme" data-ha="Shirin Haddar Alƙur’ani">Tahfiz Programme</h3>
+            <p data-en="Structured Qur’an memorization, revision and recitation development."
+               data-ha="Haddar Alƙur’ani cikin tsari, maimaitawa da inganta karatu.">
+              Structured Qur’an memorization, revision and recitation development.
+            </p>
+          </div>
+
+          <div class="programme-card">
+            <div class="programme-icon">علم</div>
+            <h3 data-en="Islamiyyah" data-ha="Islamiyya">Islamiyyah</h3>
+            <p data-en="Foundational Islamic knowledge, worship, beliefs and daily practice."
+               data-ha="Tushen ilimin Musulunci, ibada, akida da yadda ake gudanar da rayuwa.">
+              Foundational Islamic knowledge, worship, beliefs and daily practice.
+            </p>
+          </div>
+
+          <div class="programme-card">
+            <div class="programme-icon">العربية</div>
+            <h3 data-en="Arabic Studies" data-ha="Karatun Larabci">Arabic Studies</h3>
+            <p data-en="Arabic language learning, reading, writing and grammar."
+               data-ha="Koyon harshen Larabci, karatu, rubutu da nahawu.">
+              Arabic language learning, reading, writing and grammar.
+            </p>
+          </div>
+
+          <div class="programme-card">
+            <div class="programme-icon">أدب</div>
+            <h3 data-en="Moral Development" data-ha="Tarbiyyar Ɗabi'u">Moral Development</h3>
+            <p data-en="Building respect, discipline, responsibility and good conduct."
+               data-ha="Gina girmamawa, ladabi, ɗaukar nauyi da kyawawan halaye.">
+              Building respect, discipline, responsibility and good conduct.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPRIETOR -->
+    <section class="section">
+      <div class="container">
+        <div class="message-box">
+          <img class="proprietor-photo" src="assets/proprietor.jpg"
+               alt="Academy proprietor"
+               onerror="this.style.visibility='hidden'">
+          <div>
+            <div class="eyebrow" data-en="A Message from the Proprietor" data-ha="Saƙo Daga Mai Makaranta">A Message from the Proprietor</div>
+            <h2 data-en="Building a Generation of Knowledge and Good Character"
+                data-ha="Gina Zuri'ar Ilimi da Kyawawan Ɗabi'u">
+              Building a Generation of Knowledge and Good Character
+            </h2>
+            <p data-en="At Al-Maleehah Islamic Academy, we believe that meaningful education combines beneficial knowledge, strong faith and excellent character. Our commitment is to support every learner on a journey of growth and understanding."
+               data-ha="A Al-Maleehah Islamic Academy, mun yi imani cewa ilimi nagari yana haɗa ilimi mai amfani, imani mai ƙarfi da kyawawan ɗabi'u. Mun himmatu wajen taimaka wa kowane ɗalibi ya bunƙasa cikin ilimi da fahimta.">
+              At Al-Maleehah Islamic Academy, we believe that meaningful education combines beneficial knowledge, strong faith and excellent character. Our commitment is to support every learner on a journey of growth and understanding.
+            </p>
+            <strong>Alhaji Salisu Ibrahim Yusuf</strong>
+            <p data-en="Proprietor, Al-Maleehah Islamic Academy" data-ha="Mai Makaranta, Al-Maleehah Islamic Academy">Proprietor, Al-Maleehah Islamic Academy</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION / VISION / VALUES -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <span data-en="Our Foundation" data-ha="Tushen Ayyukanmu">Our Foundation</span>
+          <h2 data-en="Our Mission, Vision and Values" data-ha="Manufarmu, Burinmu da Ƙimominmu">Our Mission, Vision and Values</h2>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <h3 data-en="Our Mission" data-ha="Manufarmu">Our Mission</h3>
+            <p data-en="To provide quality Islamic education and Qur’an memorization while nurturing disciplined, knowledgeable and morally upright learners."
+               data-ha="Samar da ingantaccen ilimin Musulunci da haddar Alƙur’ani tare da tarbiyyar ɗalibai masu ilimi, ladabi da kyawawan ɗabi'u.">
+              To provide quality Islamic education and Qur’an memorization while nurturing disciplined, knowledgeable and morally upright learners.
+            </p>
+          </div>
+          <div class="value-card">
+            <h3 data-en="Our Vision" data-ha="Burinmu">Our Vision</h3>
+            <p data-en="To become a respected centre of Islamic learning that prepares future leaders through knowledge, faith and service."
+               data-ha="Zama makarantar ilimin Musulunci da ake girmamawa wadda ke shirya shugabannin gobe ta hanyar ilimi, imani da hidima.">
+              To become a respected centre of Islamic learning that prepares future leaders through knowledge, faith and service.
+            </p>
+          </div>
+          <div class="value-card">
+            <h3 data-en="Our Values" data-ha="Ƙimominmu">Our Values</h3>
+            <p data-en="Faith, sincerity, discipline, respect, excellence, compassion and a lifelong love of beneficial knowledge."
+               data-ha="Imani, ikhlasi, ladabi, girmamawa, ƙwazo, tausayi da son neman ilimi mai amfani a kowane lokaci.">
+              Faith, sincerity, discipline, respect, excellence, compassion and a lifelong love of beneficial knowledge.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section class="section" id="admissions">
+      <div class="container">
+        <div class="admission-panel">
+          <div>
+            <div class="eyebrow" data-en="Admissions Information" data-ha="Bayanan Shiga Makaranta">Admissions Information</div>
+            <h2 data-en="Give Your Child a Strong Foundation in Faith and Knowledge"
+                data-ha="Ba Yaranku Ingantaccen Tushen Imani da Ilimi">
+              Give Your Child a Strong Foundation in Faith and Knowledge
+            </h2>
+            <p data-en="Contact the academy to enquire about admission, available programmes, day and boarding arrangements, and school requirements."
+               data-ha="Tuntuɓi makarantar domin tambaya game da shiga, shirye-shiryen karatu, tsarin zuwa gida ko kwana a makaranta da buƙatun makaranta.">
+              Contact the academy to enquire about admission, available programmes, day and boarding arrangements, and school requirements.
+            </p>
+          </div>
+          <a class="btn btn-gold" href="https://wa.me/2347064600790?text=Assalamu%20alaikum.%20I%20want%20to%20enquire%20about%20admission%20at%20Al-Maleehah%20Islamic%20Academy."
+             target="_blank" rel="noopener" data-en="Enquire on WhatsApp" data-ha="Yi Tambaya a WhatsApp">
+            Enquire on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section section-soft" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <span data-en="Life at Our Academy" data-ha="Rayuwa a Makarantarmu">Life at Our Academy</span>
+          <h2 data-en="Academy Photo Gallery" data-ha="Hotunan Makaranta">Academy Photo Gallery</h2>
+          <p data-en="A glimpse of activities, learning and special moments at Al-Maleehah Islamic Academy."
+             data-ha="Wasu hotunan ayyuka, karatu da lokuta na musamman a Al-Maleehah Islamic Academy.">
+            A glimpse of activities, learning and special moments at Al-Maleehah Islamic Academy.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="academyGallery">
+          <div class="gallery-empty">
+            <p>Academy pictures will appear here when published by the administrator.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-heading">
+          <span data-en="Stay Informed" data-ha="Kasance Cikin Labarai">Stay Informed</span>
+          <h2 data-en="News and Announcements" data-ha="Labarai da Sanarwa">News and Announcements</h2>
+          <p data-en="Important information and updates from the academy."
+             data-ha="Muhimman bayanai da sabbin sanarwa daga makarantar.">
+            Important information and updates from the academy.
+          </p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-date">Academy Updates</div>
+            <h3 data-en="Welcome to Our Official Website" data-ha="Barka da Zuwa Shafinmu na Yanar Gizo">Welcome to Our Official Website</h3>
+            <p data-en="Visit this page for academy information, programme details, announcements and school activities."
+               data-ha="Ziyarci wannan shafi domin samun bayanan makaranta, shirye-shiryen karatu, sanarwa da ayyukan makaranta.">
+              Visit this page for academy information, programme details, announcements and school activities.
+            </p>
+          </article>
+
+          <article class="news-card">
+            <div class="news-date">Admissions</div>
+            <h3 data-en="Admission Enquiries" data-ha="Tambayoyin Shiga Makaranta">Admission Enquiries</h3>
+            <p data-en="Families can contact the academy directly for information about admission and available programmes."
+               data-ha="Iyaye za su iya tuntuɓar makarantar kai tsaye domin samun bayanai game da shiga da shirye-shiryen karatu.">
+              Families can contact the academy directly for information about admission and available programmes.
+            </p>
+          </article>
+
+          <article class="news-card">
+            <div class="news-date">School Activities</div>
+            <h3 data-en="Academy Activities and Events" data-ha="Ayyuka da Bukukuwa na Makaranta">Academy Activities and Events</h3>
+            <p data-en="Check our gallery for photographs of academy events and activities published by the administrator."
+               data-ha="Duba hotunan makaranta domin ganin bukukuwa da ayyukan da mai gudanarwa ya wallafa.">
+              Check our gallery for photographs of academy events and activities published by the administrator.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <span data-en="Need Help?" data-ha="Kana Buƙatar Taimako?">Need Help?</span>
+          <h2 data-en="Frequently Asked Questions" data-ha="Tambayoyin da Aka Fi Yi">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary data-en="Where is the academy located?" data-ha="Ina makarantar take?">Where is the academy located?</summary>
+            <p data-en="Al-Maleehah Islamic Academy is located at No. BE5 Kankara Road, Kawo, Kaduna State, Nigeria."
+               data-ha="Al-Maleehah Islamic Academy tana No. BE5 Kankara Road, Kawo, Jihar Kaduna, Najeriya.">
+              Al-Maleehah Islamic Academy is located at No. BE5 Kankara Road, Kawo, Kaduna State, Nigeria.
+            </p>
+          </details>
+
+          <details>
+            <summary data-en="What programmes does the academy offer?" data-ha="Wadanne shirye-shiryen karatu makarantar ke da su?">What programmes does the academy offer?</summary>
+            <p data-en="Our programmes include Tahfiz, Islamiyyah, Arabic Studies and Moral Development."
+               data-ha="Shirye-shiryenmu sun haɗa da Tahfiz, Islamiyya, karatun Larabci da tarbiyyar ɗabi'u.">
+              Our programmes include Tahfiz, Islamiyyah, Arabic Studies and Moral Development.
+            </p>
+          </details>
+
+          <details>
+            <summary data-en="How can I enquire about admission?" data-ha="Ta yaya zan yi tambaya game da shiga makaranta?">How can I enquire about admission?</summary>
+            <p data-en="Call or send a WhatsApp message to 0706 460 0790."
+               data-ha="Kira ko aika saƙon WhatsApp zuwa 0706 460 0790.">
+              Call or send a WhatsApp message to 0706 460 0790.
+            </p>
+          </details>
+
+          <details>
+            <summary data-en="How can I see academy pictures?" data-ha="Ta yaya zan ga hotunan makaranta?">How can I see academy pictures?</summary>
+            <p data-en="Visit the Photo Gallery section. Only pictures published by the academy administrator will appear there."
+               data-ha="Ziyarci sashen Hotuna. Hotunan da mai gudanar da makaranta ya wallafa ne kawai za su bayyana a wurin.">
+              Visit the Photo Gallery section. Only pictures published by the academy administrator will appear there.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span data-en="Get in Touch" data-ha="Tuntuɓe Mu">Get in Touch</span>
+          <h2 data-en="Contact Al-Maleehah Islamic Academy" data-ha="Tuntuɓi Al-Maleehah Islamic Academy">Contact Al-Maleehah Islamic Academy</h2>
+          <p data-en="We welcome your questions and enquiries."
+             data-ha="Muna maraba da tambayoyinku da neman bayani.">
+            We welcome your questions and enquiries.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3 data-en="Academy Contact Details" data-ha="Bayanan Tuntuɓar Makaranta">Academy Contact Details</h3>
+
+            <div class="contact-line">
+              <strong data-en="Address" data-ha="Adireshi">Address</strong>
+              No. BE5 Kankara Road, Kawo, Kaduna State, Nigeria.
+            </div>
+
+            <div class="contact-line">
+              <strong data-en="Phone / WhatsApp" data-ha="Waya / WhatsApp">Phone / WhatsApp</strong>
+              <a href="tel:+2347064600790">0706 460 0790</a>
+            </div>
+
+            <div class="contact-line">
+              <strong data-en="Academy" data-ha="Makaranta">Academy</strong>
+              Al-Maleehah Islamic Academy
+            </div>
+
+            <a class="btn btn-gold" href="https://wa.me/2347064600790" target="_blank" rel="noopener">
+              Message Us on WhatsApp
+            </a>
+          </div>
+
+          <form class="contact-form" onsubmit="sendEnquiry(event)">
+            <h3 data-en="Send an Enquiry" data-ha="Aika Saƙon Tambaya">Send an Enquiry</h3>
+
+            <div class="field">
+              <label for="visitorName" data-en="Your Name" data-ha="Sunanka">Your Name</label>
+              <input id="visitorName" type="text" placeholder="Enter your name" required>
+            </div>
+
+            <div class="field">
+              <label for="visitorPhone" data-en="Phone Number" data-ha="Lambar Waya">Phone Number</label>
+              <input id="visitorPhone" type="tel" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="field">
+              <label for="enquiryType" data-en="Enquiry Type" data-ha="Nau'in Tambaya">Enquiry Type</label>
+              <select id="enquiryType">
+                <option value="Admission enquiry">Admission enquiry</option>
+                <option value="Tahfiz programme">Tahfiz programme</option>
+                <option value="School information">School information</option>
+                <option value="Other enquiry">Other enquiry</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="visitorMessage" data-en="Your Message" data-ha="Saƙonka">Your Message</label>
+              <textarea id="visitorMessage" placeholder="Write your message..." required></textarea>
+            </div>
+
+            <button class="submit-btn" type="submit" data-en="Send Enquiry on WhatsApp" data-ha="Aika Tambaya ta WhatsApp">
+              Send Enquiry on WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>AL-MALEEHAH ISLAMIC ACADEMY</h3>
+          <p data-en="Nurturing future leaders through Islamic knowledge and Qur’an memorization."
+             data-ha="Tarbiyyar shugabannin gobe ta hanyar ilimin Musulunci da haddar Alƙur’ani.">
+            Nurturing future leaders through Islamic knowledge and Qur’an memorization.
+          </p>
+        </div>
+
+        <div>
+          <h3 data-en="Quick Links" data-ha="Muhimman Shafuka">Quick Links</h3>
+          <a href="#about">About Us</a>
+          <a href="#programmes">Programmes</a>
+          <a href="#admissions">Admissions</a>
+          <a href="#gallery">Photo Gallery</a>
+        </div>
+
+        <div>
+          <h3 data-en="Contact" data-ha="Tuntuɓa">Contact</h3>
+          <p>No. BE5 Kankara Road, Kawo, Kaduna.</p>
+          <p>0706 460 0790</p>
+          <a href="https://wa.me/2347064600790" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> Al-Maleehah Islamic Academy. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/2347064600790" target="_blank" rel="noopener">
+    WhatsApp Us
+  </a>
+
+  <script>
+    let currentLanguage = "en";
+
+    function toggleLanguage() {
+      currentLanguage = currentLanguage === "en" ? "ha" : "en";
+
+      document.querySelectorAll("[data-en][data-ha]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + currentLanguage);
+      });
+
+      document.getElementById("languageToggle").textContent =
+        currentLanguage === "en" ? "HAUSA" : "ENGLISH";
+
+      document.documentElement.lang = currentLanguage;
+    }
+
+    function toggleMenu() {
+      document.getElementById("mainNav").classList.toggle("open");
+    }
+
+    document.querySelectorAll("#mainNav a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("mainNav").classList.remove("open");
+      });
+    });
+
+    function sendEnquiry(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("visitorName").value.trim();
+      const phone = document.getElementById("visitorPhone").value.trim();
+      const type = document.getElementById("enquiryType").value;
+      const message = document.getElementById("visitorMessage").value.trim();
+
+      const text =
+        "Assalamu Alaikum, Al-Maleehah Islamic Academy.%0A%0A" +
+        "Name: " + encodeURIComponent(name) + "%0A" +
+        "Phone: " + encodeURIComponent(phone) + "%0A" +
+        "Enquiry: " + encodeURIComponent(type) + "%0A" +
+        "Message: " + encodeURIComponent(message);
+
+      window.open("https://wa.me/2347064600790?text=" + text, "_blank");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // PUBLIC GALLERY:
+    // The public website reads gallery.json.
+    // Only publish pictures by adding them to the GitHub repository
+    // and updating gallery.json through your authorised GitHub account.
+
+    async function loadAcademyGallery() {
+      const gallery = document.getElementById("academyGallery");
+
+      try {
+        const response = await fetch("./gallery.json");
+
+        if (!response.ok) throw new Error("Gallery file not found");
+
+        const result = await response.json();
+        const pictures = Array.isArray(result) ? result : (result.images || []);
+
+        gallery.innerHTML = "";
+
+        if (!pictures.length) {
+          gallery.innerHTML =
+            '<div class="gallery-empty">No pictures have been published yet.</div>';
+          return;
+        }
+
+        pictures.forEach(picture => {
+          const imagePath = typeof picture === "string"
+            ? picture
+            : (picture.src || picture.url || "");
+
+          const caption = typeof picture === "string"
+            ? "Al-Maleehah Islamic Academy"
+            : (picture.caption || picture.title || "Academy activity");
+
+          if (!imagePath) return;
+
+          const item = document.createElement("div");
+          item.className = "gallery-item";
+
+          const img = document.createElement("img");
+          img.src = imagePath;
+          img.alt = caption;
+          img.loading = "lazy";
+
+          const label = document.createElement("div");
+          label.className = "gallery-caption";
+          label.textContent = caption;
+
+          item.appendChild(img);
+          item.appendChild(label);
+          gallery.appendChild(item);
+        });
+
+        if (!gallery.children.length) {
+          gallery.innerHTML =
+            '<div class="gallery-empty">No pictures have been published yet.</div>';
+        }
+
+      } catch (error) {
+        gallery.innerHTML =
+          '<div class="gallery-empty">Academy pictures will appear here when published by the administrator.</div>';
+      }
+    }
+
+    loadAcademyGallery();
+  </script>
+
+</body>
+</html>
